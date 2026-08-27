@@ -1,0 +1,35 @@
+{
+  "intro": "Lumiere Mining Limited is a private liability company by shares incorporated on the 28th July 2018 under section 26 of the laws of Zambia of 1994.",
+  "mission": "Lumiere Mining is a company that is female owned, dynamic and passionate about promoting women participation in the predominantly male dominated industry. The company seeks to contribute to socio-economic development through our experienced professional team and network of suppliers.",
+  "vision": "We are focused on being a trusted partner in the mining industry. We are aware that production never stops, therefore our commitment to service delivery is paramount - to be a regional leading firm in mining and innovation!",
+  "objectives": [
+    "To satisfy customer requirements by providing quality products at competitive prices.",
+    "To proactively drive continuous improvement in service delivery, mining and innovation.",
+    "To comply with all Health, Safety and Environmental regulations in order to contribute to safe mining in Zambia.",
+    "To be the supplier of choice, setting the industry standard for dependability, efficiency and integrity."
+  ],
+  "whyChooseUs": {
+    "lead": "LUMIERE is committed to our company's philosophy of unparalleled customer service delivery and guaranteed quality within time and budget constraints. We build long-term, personal relationships with our customers and continuously strive to add value to their operations.",
+    "body": "Our customer relationships are based on integrity, mutual trust and respect. This is the cornerstone of our business. We help our customers to sustainably develop, maintain and optimize their resources, ensuring safe operations while improving efficiency and output.",
+    "closing": "LUMIERE is your preferred civil support construction contractor of choice. Offering niche refurbishment and maintenance services to the mining industry, LUMIERE is focused on quality service delivery, safety and customer satisfaction."
+  },
+  "qualityPolicy": "Lumiere Mining Limited endeavours at all times to uphold its reputation of being a quality supplier of products within the mining and industrial field. In our commitment towards a policy of effective quality assurance, which will comply with the requirements of ISO 9000, we will ensure its complete understanding, implementation and maintenance throughout the company in order to enhance our products.",
+  "values": [
+    {
+      "title": "Female-Owned & Inclusive",
+      "description": "Proudly female-owned and passionate about promoting women's participation in a predominantly male-dominated industry."
+    },
+    {
+      "title": "Safety First",
+      "description": "Full compliance with Health, Safety and Environmental regulations to contribute to safe mining in Zambia."
+    },
+    {
+      "title": "Quality Assured",
+      "description": "Committed to a policy of effective quality assurance aligned to the requirements of ISO 9000."
+    },
+    {
+      "title": "Dependable Delivery",
+      "description": "We understand production never stops - our commitment to reliable service delivery is paramount."
+    }
+  ]
+}

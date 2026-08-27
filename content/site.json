@@ -1,0 +1,43 @@
+{
+  "name": "Lumiere Mining Limited",
+  "shortName": "Lumiere Mining",
+  "tagline": "Your Trusted Partner in Mining Industry",
+  "subBrand": "Mining Innovations and Solutions",
+  "heroStatement": "We possess unique capabilities to source over 50,000 stock products as well as on-demand core and non-core products which add value to mining, engineering and construction firms that require goods from global resources.",
+  "heroTagline": "A female-owned Zambian supplier sourcing over 50,000 products for the mining, engineering and construction sectors.",
+  "vendingNote": "Any vending documentation required can be provided within seven (7) working days upon request.",
+  "stats": [
+    { "value": "50,000+", "label": "Stock products sourced" },
+    { "value": "8", "label": "Product & service divisions" },
+    { "value": "2018", "label": "Incorporated in Zambia" },
+    { "value": "7 days", "label": "Vending docs on request" }
+  ],
+  "contact": {
+    "phones": ["+260 977 307 538", "+260 973 961 101"],
+    "email": "lumieremining@gmail.com",
+    "address": {
+      "plot": "Plot #145, Luela Street",
+      "area": "Nkana East",
+      "city": "Kitwe",
+      "country": "Zambia"
+    },
+    "mapQuery": "Nkana East, Kitwe, Zambia"
+  },
+  "banking": {
+    "bank": "First National Bank",
+    "branch": "Kitwe Branch 260212",
+    "accountNumber": "62777881858",
+    "swiftCode": "FIRNZMLX"
+  },
+  "form": {
+    "comment": "To receive leads by email with zero backend code, create a free form endpoint at https://formspree.io (or similar) and paste the URL below. While this is blank the form falls back to opening the visitor's email client (mailto).",
+    "endpoint": ""
+  },
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "About Us", "href": "/about" },
+    { "label": "Products & Services", "href": "/products" },
+    { "label": "Leadership", "href": "/team" },
+    { "label": "Contact", "href": "/contact" }
+  ]
+}

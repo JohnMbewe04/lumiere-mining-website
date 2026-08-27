@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --lm-petrol: #0f4c5c;
+  --lm-charcoal: #20262e;
+  --lm-gold: #f2c200;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Offset anchor scrolling for the sticky header. */
+  scroll-padding-top: 88px;
+}
+
+body {
+  @apply bg-white text-charcoal antialiased;
+  font-feature-settings: "kern", "liga";
+  /* Guard against any stray full-bleed element causing horizontal scroll on
+     small screens. `clip` (not `hidden`) keeps the sticky header working. */
+  overflow-x: clip;
+}
+
+/* Consistent, brand-tinted focus ring for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--lm-petrol);
+  outline-offset: 2px;
+}
+
+/* Reusable content container. */
+.container-lm {
+  @apply mx-auto max-w-content px-4 sm:px-6;
+}
+
+/* Long body copy reads better with a comfortable measure. */
+.prose-lm p {
+  @apply leading-relaxed text-charcoal/75;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion - hero Ken Burns, marquee, scroll cue.
+   All wrapped so `prefers-reduced-motion: reduce` disables continuous motion.
+--------------------------------------------------------------------------- */
+
+@keyframes ken-burns {
+  0% { transform: scale(1.05) translate(0, 0); }
+  100% { transform: scale(1.16) translate(-1.5%, -1.5%); }
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.ken-burns {
+  animation: ken-burns 20s ease-out forwards;
+}
+
+.marquee {
+  animation: marquee-scroll 32s linear infinite;
+}
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+
+.scroll-cue {
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+  .ken-burns,
+  .marquee,
+  .scroll-cue {
+    animation: none !important;
+  }
+  /* Reveal items appear immediately rather than sliding. */
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
