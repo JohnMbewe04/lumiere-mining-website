@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # One PR a week for all minor and patch updates, instead of one each.
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # Major versions (Next, React, ESLint, Tailwind...) change how the site
+      # is built and are planned upgrades, not bot bumps. Security alerts still
+      # show under the Security tab.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
