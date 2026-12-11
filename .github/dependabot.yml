@@ -8,6 +8,10 @@ updates:
       # One PR a week for all minor and patch updates, instead of one each.
       minor-and-patch:
         update-types: ["minor", "patch"]
+      # Security fixes also arrive as one PR, not one per package.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
     ignore:
       # Major versions (Next, React, ESLint, Tailwind...) change how the site
       # is built and are planned upgrades, not bot bumps. Security alerts still
