@@ -7,8 +7,11 @@ import { FeatureBand } from "@/components/FeatureBand";
 import { ParallaxBand } from "@/components/ParallaxBand";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
+import { WhyChooseUs } from "@/components/WhyChooseUs";
+import { LoopClip } from "@/components/LoopClip";
 import { CategoryIcon } from "@/components/CategoryIcon";
-import { products, about } from "@/lib/content";
+import { DressingRoom } from "@/components/three/DressingRoom";
+import { products, models } from "@/lib/content";
 
 export default function HomePage() {
   return (
@@ -23,8 +26,8 @@ export default function HomePage() {
       {/* Intro - who we are, with imagery */}
       <FeatureBand
         title="A Partner Built for the Mine"
-        image="/images/about-mine.jpg"
-        imageAlt="Excavator loading a haul truck at a mine site"
+        image="/images/pit-loading.jpg"
+        imageAlt="Excavator loading a haul truck in an open pit"
         imageSide="right"
       >
         <p>
@@ -36,14 +39,14 @@ export default function HomePage() {
         </p>
         <p>
           From the pit to the plant, our experienced professional team and deep
-          network of suppliers keep production moving - because we know
+          network of suppliers keep production moving, because we know
           production never stops.
         </p>
         <Link
           href="/about"
           className="inline-flex items-center gap-2 font-bold uppercase tracking-wide text-petrol hover:text-petrol-dark"
         >
-          More about us <span aria-hidden="true">→</span>
+          More about us
         </Link>
       </FeatureBand>
 
@@ -68,19 +71,20 @@ export default function HomePage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={c.image}
-                    alt={c.name}
+                    alt=""
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/90 via-charcoal-dark/40 to-transparent transition-colors group-hover:from-petrol-dark/90" />
+                  {c.video && <LoopClip src={c.video} />}
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/95 via-charcoal-dark/50 to-transparent transition-colors group-hover:from-petrol-dark/90" />
                   <div className="relative p-5 text-white">
-                    <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/15 text-gold backdrop-blur-sm">
+                    <span className="mb-2 block text-gold">
                       <CategoryIcon name={c.icon} />
                     </span>
                     <h3 className="font-display text-base font-bold uppercase leading-tight">
                       {c.name}
                     </h3>
-                    <p className="mt-1 text-xs text-white/70">{c.tagline}</p>
+                    <p className="mt-1 text-sm leading-snug text-white/85">{c.tagline}</p>
                   </div>
                 </Link>
               </Reveal>
@@ -98,46 +102,23 @@ export default function HomePage() {
         </div>
       </section>
 
+      <DressingRoom content={models.miner} />
+
       {/* Parallax quality statement */}
-      <ParallaxBand image="/images/div-fabrication.jpg" overlay={72}>
+      <ParallaxBand image="/images/divisions/machining-fabrication.jpg" overlay={58}>
         <div className="max-w-3xl text-white">
           <p className="font-display text-sm font-semibold uppercase tracking-[0.24em] text-gold">
             Quality Policy
           </p>
           <blockquote className="mt-4 font-display text-2xl font-bold leading-snug sm:text-3xl">
-            “We endeavour at all times to uphold our reputation as a quality
-            supplier within the mining and industrial field - aligned to the
-            requirements of ISO 9000.”
+            “Lumiere Mining Limited endeavours at all times to uphold its
+            reputation of being a quality supplier of products within the mining
+            and industrial field.”
           </blockquote>
         </div>
       </ParallaxBand>
 
-      {/* Why choose us */}
-      <section className="py-20">
-        <div className="container-lm">
-          <Reveal>
-            <SectionHeading title="Why Choose Us" />
-            <p className="mt-6 max-w-3xl leading-relaxed text-charcoal/75">
-              {about.whyChooseUs.lead}
-            </p>
-          </Reveal>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {about.values.map((v, i) => (
-              <Reveal key={v.title} delay={(i % 4) * 80}>
-                <div className="h-full rounded-2xl border-t-4 border-gold bg-slate-50 p-6 transition-shadow hover:shadow-card">
-                  <h3 className="font-display text-base font-bold uppercase text-charcoal">
-                    {v.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-charcoal/70">
-                    {v.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WhyChooseUs />
 
       <CTA />
     </>

@@ -66,6 +66,10 @@ export interface TeamMember {
   name: string;
   qualification: string;
   role: string;
+  /** Optional portrait, e.g. "/images/team/name.jpg". */
+  photo?: string;
+  highlight: { value: string; label: string };
+  background: { label: string; items: string[] };
   bio: string;
 }
 
@@ -74,23 +78,49 @@ export interface ProductCategory {
   name: string;
   icon: string;
   image: string;
+  /** Optional short silent clip for the division's tile. */
+  video?: string;
+  /** Optional second photo shown inside the division's panel. */
+  detailImage?: string;
   tagline: string;
   description: string;
   items: string[];
 }
 
-export interface SupplyList {
-  title: string;
-  intro: string;
+export interface CatalogueGroup {
+  id: string;
+  name: string;
+  icon: string;
   items: string[];
+}
+
+export interface Catalogue {
+  /** Example searches offered under the search box. */
+  suggestions: string[];
+  /** Alternative words, e.g. { "tire": "tyre" }. */
+  searchAliases: Record<string, string>;
+  groups: CatalogueGroup[];
 }
 
 export interface ProductsContent {
   note?: string;
   categories: ProductCategory[];
-  supplies: {
-    trading: SupplyList;
-    services: SupplyList;
-    instrumentation: SupplyList;
-  };
+  catalogue: Catalogue;
+}
+
+export interface ModelItem {
+  id: string;
+  name: string;
+  body?: string;
+}
+
+export interface MachineItem extends ModelItem {
+  /** Only for machines that come apart. */
+  open?: { button: string; body: string };
+  labels: { id: string; name: string }[];
+}
+
+export interface ModelsContent {
+  miner: { title: string; intro: string; summary: string; items: ModelItem[]; toolsTitle: string; tools: ModelItem[] };
+  equipment: { title: string; intro: string; note: string; machines: MachineItem[] };
 }

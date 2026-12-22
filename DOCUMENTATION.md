@@ -87,17 +87,51 @@ static page when a visitor has **"reduce motion"** enabled in their OS:
 | Full-bleed **parallax** image bands | Quality policy, quotes | `ParallaxBand` |
 | Auto-scrolling **marquee** of capabilities | Home | `Marquee` |
 | **Scroll-progress** bar pinned to the top | All pages | `ScrollProgress` |
-| Hover **zoom** on image cards | Product grid, focus areas | `ProductGrid`, Home |
+| Hover **zoom** on image cards | Division tiles, focus areas | `DivisionTiles`, Home |
 
 Motion is driven by **Motion** (`motion/react`, the library formerly known as
 Framer Motion): scroll progress, parallax, and reveals all run off motion
 values rather than scroll listeners, so they never re-render the page on scroll.
 
-**The hero video.** The home hero plays a muted, looping aerial drone shot of a
-working open-pit mine (`public/videos/hero-mine.mp4`, about 2.4 MB, sourced
-under the free Mixkit license). It autoplays on capable devices and falls back
-to a poster image (`public/images/hero-poster.jpg`) on slow connections or when
-a visitor has "reduce motion" enabled. See section 3.6b to swap it.
+**The hero film.** The home hero plays a muted 17-second loop: haul road,
+welding, loading, concrete, site worker. Phones get a smaller file. It has a
+pause button, and visitors with "reduce motion" enabled see the still image. See
+section 3.6b to swap it.
+
+**Division clips.** Each division tile plays a short silent clip on hover, or
+when it is mid-screen on a phone (`LoopClip`). Nothing downloads until then.
+
+**3D models** (three.js, in `src/components/three/`). Each loads only when its
+section is close, stops drawing when off screen, and has a text or map fallback.
+
+| Model | Where | Files |
+|---|---|---|
+| Dressing room: a man or woman who puts on the PPE you pick | Home, `/#miner` | `DressingRoom`, `crew.ts`, `pose.ts`, `tools.ts`, `public/models/equipment/`, `public/models/crew/`, `public/images/gear/` |
+| Six machines shown working, three of which open up | Products, `/products#equipment` | `EquipmentRoom`, `machines.ts`, `working.ts`, `pump.ts` (slurry pump), `public/models/equipment/`, `public/images/gear/` |
+| Copperbelt map that flies to Kitwe | Contact | `OfficeMap`, `terrain.ts`, `public/map/` |
+
+`viewer.ts` is the shared camera, lighting and drag control. The dressing room
+has one small file per person and per item, fetched only when needed. They are
+light copies of the full models in `3d-models/`, made with the scripts in
+`3d-models/scripts/` (both sit beside this project, not inside it). Both people
+have a skeleton (joints, elbows, knees and fingers), and the clothing follows it.
+`tools.ts` says where each tool or piece of equipment goes and how the hands grip it, and
+`pose.ts` works out the arms and fingers. The words for the tools are under
+`miner.tools` in `content/models.json`. The words are in
+`content/models.json`.
+
+In the equipment section the slurry pump is built in code; the other five use the
+dressing room's own files. `machines.ts` holds each machine's camera views, label
+positions and how its parts move apart, and `working.ts` shows it running (water,
+air, breaking rock, rolling, printing). Visitors can pause it, and it starts paused for
+anyone whose device asks for reduced motion. A link to `/products#equipment-tyres` (or any
+other machine's id) opens the section on that machine. They are simplified
+illustrations, not specific models. The credit line under the map (Copernicus Sentinel,
+AWS Terrain Tiles) must stay.
+
+**Stock media.** The film, clips and matching stills are from Pexels (free for
+commercial use, no credit required). They are illustrations: do not caption them
+as Lumiere's own staff, sites or completed jobs.
 
 ### 1.5b Design principles applied
 
@@ -126,7 +160,10 @@ make future edits safe (change once, update everywhere):
 | `Hero` / `PageHero` | Home hero and lighter interior-page headers |
 | `SectionHeading` | The signature eyebrow + title + rule pattern |
 | `Stats` | Key-figures credibility band |
-| `ProductGrid` | **Interactive, filterable** catalogue of the 8 divisions |
+| `products/ProductsExplorer` | Products page body: holds which division's panel is open |
+| `products/DivisionTiles` | Photo tiles for the 8 divisions |
+| `products/DivisionPanel` | Pop-up panel with a division's photos, description and items |
+| `products/CatalogueSearch` | Search box and icon groups covering every item |
 | `CategoryIcon` | Consistent line icon per division |
 | `TeamCard` | Leadership profile card |
 | `ContactForm` | Lead-capture form (see §3.4) |
@@ -278,25 +315,38 @@ Open **`content/products.json`**.
 the `"categories"` list, and change the fields:
 
 - `"id"` — a unique, lowercase, hyphenated slug (e.g. `"welding-gases"`). This
-  also becomes its filter button and its `/products#welding-gases` link.
+  also becomes the `/products#welding-gases` link that opens its panel.
 - `"icon"` — one of: `construction`, `electrical`, `fabrication`, `ppe`,
   `pumping`, `lifting`, `office`, `hardware`. (To add a brand-new icon shape a
   developer edits `src/components/CategoryIcon.tsx`.)
+- `"image"` — the main photo. `"detailImage"` (optional) adds a second photo
+  inside the panel.
 - `"name"`, `"tagline"`, `"description"`, `"items"` — the copy.
 
-The new division automatically appears on the Home page grid, as a filter
-button, and as a card on the Products page. **No code changes required.**
+The new division automatically appears on the Home page grid, as a tile on the
+Products page, and in the search results. **No code changes required.**
 
-The three long catalogue columns (Supplies/Trading, Fabrication Services,
-Instrumentation) are the `"supplies"` block lower in the same file — edit their
-`"items"` lists the same way.
+**The searchable catalogue** is the `"catalogue"` block lower in the same file:
+
+- `"groups"` — the icon groups. Add an item to a group's `"items"` list, or copy
+  a group to make a new one. Icons available: `plugs`, `gauge`, `pipe`, `flame`,
+  `hammer`, `shield`, `gear`, `flask`, plus the division icons above.
+- `"suggestions"` — the example searches shown under the search box.
+- `"searchAliases"` — other words people type, e.g. `"tire": "tyre"` makes a
+  search for "tire" find "Tyres". Use lowercase and the singular form.
+
+The search box covers the items in both the divisions and the groups.
 
 ### 3.4 Add or edit a Leadership profile
 
 Open **`content/team.json`**. Each person is one `{ … }` block with `"name"`,
-`"qualification"`, `"role"` and `"bio"`. Copy a block to add a new person.
-(Profiles currently show the person's initials in a monogram tile; if head-shot
-photos become available, a developer can swap the tile for an image.)
+`"qualification"`, `"role"`, `"highlight"` (the big figure), `"background"` (the
+short list beside it) and `"bio"` (shown under "Full profile"). Copy a block to
+add a new person.
+
+To use a portrait instead of initials, save it as, for example,
+`public/images/team/grant-munatsi.jpg` (portrait shape, about 800px tall) and add
+`"photo": "/images/team/grant-munatsi.jpg"` to that person's block.
 
 ### 3.5 Swapping or adding photos
 
@@ -317,21 +367,19 @@ points at one via the `"image"` field in `content/products.json`, e.g.:
 - Keep photos **copyright-clean** — use the company's own photography or
   properly-licensed images.
 
-### 3.6b Swapping the hero video
+### 3.6b Swapping the hero film and division clips
 
-The home-page hero video lives at `public/videos/hero-mine.mp4` with a still
-fallback at `public/images/hero-poster.jpg`. To replace it:
+| File | Size used now |
+|---|---|
+| `public/videos/hero-film.mp4` | 1600 x 900, about 5 MB |
+| `public/videos/hero-film-small.mp4` (phones) | 854 x 480, about 1.6 MB |
+| `public/images/hero-film-poster.jpg` | The film's first frame |
+| `public/videos/divisions/<id>.mp4` | 854 x 480, 5 to 7 seconds, under 1 MB |
+| `public/images/divisions/<id>.jpg` | The clip's first frame, 1400px wide |
 
-1. Prepare a short (10-15s), muted, landscape clip. Keep it small for fast
-   loading: **720p (1280px wide), H.264 MP4, roughly 2-4 MB.** Free, licensable
-   footage is available from Mixkit, Coverr, or Pexels.
-2. Save it as `public/videos/hero-mine.mp4` (same name, or update the `<source>`
-   path in `src/components/Hero.tsx`).
-3. Export one representative frame as `public/images/hero-poster.jpg` so there is
-   a crisp fallback image.
-
-The video autoplays muted and loops. Visitors with "reduce motion" enabled see
-the poster image instead, so always keep the poster up to date.
+Replace a file with one of the same name. Use H.264 MP4 with no sound, and always
+update the still with the clip's first frame so the change is seamless. The
+division files are named in `content/products.json` (`"image"` and `"video"`).
 
 ### 3.6 Where do contact-form submissions go?
 
@@ -339,11 +387,19 @@ Because the site is static (no server), the enquiry form works in one of two
 ways — see §4.4 to switch between them:
 
 1. **Default (no setup):** submitting opens the visitor's own email app with the
-   message pre-filled to `lumieremining@gmail.com`. Nothing is lost, but the
-   visitor has to press "send" in their mail app.
+   message pre-filled to `lumieremining@gmail.com`. The page tells
+   them it is not sent until they press Send, and offers a copy button and the
+   phone number in case no email app opens.
 2. **Recommended (2-minute setup):** paste a free form-endpoint URL into
    `site.json` → `"form"` → `"endpoint"` and submissions are delivered straight
    to your inbox with no email-app step.
+
+### 3.6c The enquiry list
+
+Visitors can add a whole outfit from the dressing room, machines from the 3D equipment section, and items from any division panel or the
+"Find an Item" catalogue. The list
+is kept in their own browser (`src/lib/enquiry.ts`), follows them round the site
+in a small bar, and is added to the message on the Contact page.
 
 ### 3.7 Publishing an edit
 

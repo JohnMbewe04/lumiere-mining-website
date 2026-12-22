@@ -38,7 +38,7 @@ export function Header() {
         </Link>
 
         {/* Desktop navigation */}
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 whitespace-nowrap xl:flex">
           {site.nav.map((item) => (
             <Link
               key={item.href}
@@ -69,7 +69,7 @@ export function Header() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white xl:hidden"
         >
           {open ? <X size={24} weight="bold" /> : <List size={24} weight="bold" />}
         </button>
@@ -77,7 +77,7 @@ export function Header() {
 
       {/* Mobile navigation drawer */}
       {open && (
-        <nav className="border-t border-white/10 bg-charcoal-dark/95 backdrop-blur-md lg:hidden">
+        <nav className="border-t border-white/10 bg-charcoal-dark/95 backdrop-blur-md xl:hidden">
           <div className="mx-auto flex max-w-content flex-col px-5 py-3 sm:px-6">
             {site.nav.map((item) => (
               <Link

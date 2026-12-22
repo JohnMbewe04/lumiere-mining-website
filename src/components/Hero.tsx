@@ -1,53 +1,55 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { useReducedMotion } from "motion/react";
-import { ArrowUpRight } from "@phosphor-icons/react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Pause, Play } from "@phosphor-icons/react";
 import { site } from "@/lib/content";
 
-// Video / Media Hero: a real aerial drone shot of a working open-pit mine plays
-// muted behind the value proposition. Honours reduced-motion by pausing the
-// video and showing the poster frame instead. Uses min-h-[100dvh] for stable
+// A short film (haul road, welding, loading, concrete, site worker) plays muted
+// behind the headline. It has a pause button, and under reduced motion it stays
+// on the still frame. Uses min-h-[100dvh] for stable
 // mobile viewport height (iOS Safari address-bar safe).
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const reduce = useReducedMotion();
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (reduce) {
-      v.pause();
-    } else {
-      // Some browsers need an explicit play() call after hydration.
-      v.play().catch(() => {});
-    }
-  }, [reduce]);
+    const query = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      const v = videoRef.current;
+      if (query.matches) v?.pause();
+      else v?.play().catch(() => {});
+    };
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
 
   return (
-    <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-charcoal-dark text-white">
+    <section className="relative flex min-h-[calc(100dvh-68px)] items-end md:items-center overflow-hidden bg-charcoal-dark text-white">
       {/* Background video with poster fallback */}
       <div className="absolute inset-0" aria-hidden="true">
         <video
           ref={videoRef}
           className="h-full w-full object-cover"
-          poster="/images/hero-poster.jpg"
-          autoPlay={!reduce}
+          poster="/images/hero-film-poster.jpg"
+          width={1600}
+          height={900}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
           muted
           loop
           playsInline
           preload="metadata"
         >
-          <source src="/videos/hero-mine.mp4" type="video/mp4" />
+          <source src="/videos/hero-film-small.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/videos/hero-film.mp4" type="video/mp4" />
         </video>
         {/* Gradient scrims for legibility on any screen size */}
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal-dark via-charcoal-dark/85 to-charcoal-dark/45" />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark via-transparent to-charcoal-dark/40" />
-        <div className="absolute -right-40 top-0 hidden h-full w-[42%] -skew-x-12 bg-petrol/25 mix-blend-screen lg:block" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/95 via-charcoal-dark/70 to-charcoal-dark/10 md:bg-gradient-to-r md:from-charcoal-dark/90 md:via-charcoal-dark/55 md:via-45% md:to-transparent md:to-80%" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-content px-5 pb-16 pt-28 sm:px-6 lg:pt-24">
+      <div className="relative mx-auto w-full max-w-content px-5 pb-32 pt-28 sm:px-6 md:pb-24 lg:pt-16">
         <p className="animate-fade-up font-display text-xs font-semibold uppercase tracking-[0.28em] text-gold sm:text-sm">
           {site.subBrand}
         </p>
@@ -86,6 +88,18 @@ export function Hero() {
           </Link>
         </div>
       </div>
+
+      <button
+        type="button"
+        aria-label={playing ? "Pause background video" : "Play background video"}
+        onClick={() => {
+          const v = videoRef.current;
+          if (v) playing ? v.pause() : v.play().catch(() => {});
+        }}
+        className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-charcoal-dark/60 text-white transition-colors hover:bg-gold hover:text-charcoal-dark md:bottom-6 md:right-6 md:top-auto"
+      >
+        {playing ? <Pause size={18} weight="fill" aria-hidden="true" /> : <Play size={18} weight="fill" aria-hidden="true" />}
+      </button>
     </section>
   );
 }

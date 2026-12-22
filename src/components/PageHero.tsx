@@ -22,12 +22,11 @@ export function PageHero({
               alt=""
               className="ken-burns h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-charcoal-dark via-charcoal-dark/85 to-charcoal-dark/50" />
+            <div className="absolute inset-0 bg-gradient-to-r from-charcoal-dark/90 via-charcoal-dark/65 to-charcoal-dark/15" />
           </>
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-petrol-dark via-charcoal-dark to-charcoal" />
         )}
-        <div className="absolute -right-32 top-0 h-full w-1/2 -skew-x-12 bg-petrol/25" />
       </div>
       <div className="relative mx-auto max-w-content px-4 py-20 sm:px-6 lg:py-28">
         <p className="animate-fade-up font-display text-sm font-semibold uppercase tracking-[0.24em] text-gold">

@@ -1,43 +1,62 @@
 "use client";
 
-import { useState, FormEvent } from "react";
-import { site } from "@/lib/content";
+import { useRef, useState, type FormEvent } from "react";
+import { Check, Copy, X } from "@phosphor-icons/react";
+import { products, site } from "@/lib/content";
+import { useEnquiry } from "@/lib/enquiry";
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "sent" | "draft" | "error";
 
-// Lead-capture form. Works with zero backend:
-//  - If site.json → form.endpoint is set (e.g. a Formspree URL), it POSTs there.
-//  - Otherwise it falls back to opening the visitor's email client (mailto),
-//    pre-filled with their message, so no lead is ever lost.
+const control =
+  "w-full rounded-lg border border-charcoal/60 bg-white px-3 text-base font-normal text-charcoal outline-none placeholder:text-charcoal/60 focus:border-petrol focus:ring-2 focus:ring-petrol/30";
+
+// Two ways to send, set in content/site.json:
+//  - form.endpoint filled in (e.g. a Formspree URL): the message is posted
+//    there and we say thank you only once it has been accepted.
+//  - form.endpoint empty: the visitor's own email app opens with the message
+//    written. The site cannot know whether they pressed Send, so it says so,
+//    and keeps everything they typed.
 export function ContactForm() {
+  const { items, toggle, clear } = useEnquiry();
   const [status, setStatus] = useState<Status>("idle");
+  const [draft, setDraft] = useState("");
+  const [copied, setCopied] = useState(false);
+  const noteRef = useRef<HTMLDivElement>(null);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) ?? "").trim();
     const fields = {
-      name: String(data.get("name") || ""),
-      email: String(data.get("email") || ""),
-      phone: String(data.get("phone") || ""),
-      company: String(data.get("company") || ""),
-      interest: String(data.get("interest") || ""),
-      message: String(data.get("message") || ""),
+      name: get("name"),
+      email: get("email"),
+      phone: get("phone"),
+      company: get("company"),
+      interest: get("interest"),
+      items: items.join("; "),
+      message: get("message"),
     };
+    const text = [
+      `Name: ${fields.name}`,
+      `Email: ${fields.email}`,
+      fields.phone && `Phone: ${fields.phone}`,
+      fields.company && `Company: ${fields.company}`,
+      fields.interest && `Area of interest: ${fields.interest}`,
+      items.length && `\nItems:\n${items.map((i) => `- ${i}`).join("\n")}`,
+      fields.message && `\n${fields.message}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     const endpoint = site.form.endpoint?.trim();
-
-    // Fallback: no endpoint configured → compose an email via mailto.
     if (!endpoint) {
-      const subject = encodeURIComponent(
-        `Website enquiry - ${fields.interest || "General"}`
-      );
-      const body = encodeURIComponent(
-        `Name: ${fields.name}\nEmail: ${fields.email}\nPhone: ${fields.phone}\nCompany: ${fields.company}\nInterest: ${fields.interest}\n\n${fields.message}`
-      );
-      window.location.href = `mailto:${site.contact.email}?subject=${subject}&body=${body}`;
-      setStatus("success");
-      form.reset();
+      const subject = `Website enquiry - ${fields.interest || fields.company || fields.name}`;
+      window.location.href = `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+      setDraft(text);
+      setCopied(false);
+      setStatus("draft");
+      requestAnimationFrame(() => noteRef.current?.focus());
       return;
     }
 
@@ -48,117 +67,149 @@ export function ContactForm() {
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(fields),
       });
-      if (!res.ok) throw new Error("Request failed");
-      setStatus("success");
+      if (!res.ok) throw new Error(`Form endpoint: ${res.status}`);
       form.reset();
+      clear();
+      setStatus("sent");
     } catch {
       setStatus("error");
     }
-  }
-
-  if (status === "success") {
-    return (
-      <div className="rounded-xl border border-petrol/20 bg-petrol/5 p-8 text-center">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-petrol text-white">
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2.5}>
-            <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-        <h3 className="font-display text-xl font-bold text-charcoal">Thank you!</h3>
-        <p className="mt-2 text-charcoal/70">
-          Your enquiry has been prepared. Our team will get back to you shortly.
-        </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-5 text-sm font-semibold text-petrol underline"
-        >
-          Send another message
-        </button>
-      </div>
-    );
+    requestAnimationFrame(() => noteRef.current?.focus());
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
-      <Field label="Full name" name="name" required />
-      <Field label="Email address" name="email" type="email" required />
-      <Field label="Phone number" name="phone" type="tel" />
-      <Field label="Company / organisation" name="company" />
+    <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
+      {items.length > 0 && (
+        <fieldset className="rounded-xl bg-petrol/[0.07] p-4 sm:col-span-2">
+          <legend className="sr-only">Items in your enquiry</legend>
+          <p className="text-sm font-semibold text-charcoal" aria-hidden="true">
+            Items in your enquiry
+          </p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {items.map((item) => (
+              <li key={item} className="flex items-center rounded-lg bg-white pl-3 text-sm text-charcoal">
+                <span className="py-2">{item}</span>
+                <button
+                  type="button"
+                  onClick={() => toggle(item)}
+                  aria-label={`Remove ${item}`}
+                  className="grid h-11 w-11 shrink-0 place-items-center text-charcoal/70 hover:text-petrol"
+                >
+                  <X size={16} weight="bold" aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+      )}
 
-      <label className="sm:col-span-2 flex flex-col gap-1.5 text-sm font-semibold text-charcoal">
+      <Field label="Full name" name="name" autoComplete="name" required />
+      <Field label="Email address" name="email" type="email" autoComplete="email" required />
+      <Field label="Phone number" name="phone" type="tel" autoComplete="tel" />
+      <Field label="Company" name="company" autoComplete="organization" />
+
+      <label className="flex flex-col gap-1.5 text-sm font-semibold text-charcoal sm:col-span-2">
         Area of interest
-        <select
-          name="interest"
-          defaultValue=""
-          className="rounded-lg border border-black/15 bg-white px-3 py-2.5 font-normal text-charcoal outline-none focus:border-petrol focus:ring-2 focus:ring-petrol/20"
-        >
-          <option value="" disabled>
-            Select a division…
-          </option>
-          <option>Construction &amp; Renovation</option>
-          <option>Electrical Services</option>
-          <option>Machining &amp; Fabrication</option>
-          <option>Protective Clothing (PPE)</option>
-          <option>Abrasive Pumping</option>
-          <option>Lifting Gear &amp; Mechanical Tools</option>
-          <option>Office Equipment</option>
-          <option>Industrial Hardware</option>
-          <option>General enquiry</option>
+        <select name="interest" defaultValue="" className={`${control} h-12`}>
+          <option value="">Not sure yet</option>
+          {products.categories.map((c) => (
+            <option key={c.id}>{c.name}</option>
+          ))}
         </select>
       </label>
 
-      <label className="sm:col-span-2 flex flex-col gap-1.5 text-sm font-semibold text-charcoal">
-        Your message
+      <label className="flex flex-col gap-1.5 text-sm font-semibold text-charcoal sm:col-span-2">
+        <span>
+          Your message {items.length === 0 && <Star />}
+        </span>
         <textarea
           name="message"
           rows={5}
-          required
-          className="rounded-lg border border-black/15 bg-white px-3 py-2.5 font-normal text-charcoal outline-none focus:border-petrol focus:ring-2 focus:ring-petrol/20"
-          placeholder="Tell us what you need and we'll respond within seven (7) working days."
+          required={items.length === 0}
+          className={`${control} py-2.5`}
+          placeholder="Tell us what you need, with quantities if you know them."
         />
       </label>
-
-      {status === "error" && (
-        <p className="sm:col-span-2 text-sm font-medium text-red-600">
-          Something went wrong. Please try again or email us directly at {site.contact.email}.
-        </p>
-      )}
 
       <div className="sm:col-span-2">
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="w-full rounded-lg bg-petrol px-6 py-3 font-bold uppercase tracking-wide text-white transition-colors hover:bg-petrol-dark disabled:opacity-60 sm:w-auto"
+          className="min-h-12 w-full rounded-full bg-petrol px-7 font-bold text-white transition-colors hover:bg-petrol-dark disabled:opacity-60 sm:w-auto"
         >
-          {status === "submitting" ? "Sending…" : "Send enquiry"}
+          {status === "submitting" ? "Sending" : site.form.endpoint ? "Send enquiry" : "Write the email"}
         </button>
+        {!site.form.endpoint && (
+          <p className="mt-2 text-sm text-charcoal/75">Opens your email app with everything filled in.</p>
+        )}
+      </div>
+
+      <div ref={noteRef} tabIndex={-1} role="status" className="outline-none sm:col-span-2">
+        {status === "sent" && (
+          <Note title="Enquiry sent">Thank you. We have your message and will reply by email or phone.</Note>
+        )}
+        {status === "error" && (
+          <Note title="That did not send">
+            Nothing you typed was lost. Try again, or email{" "}
+            <a className="font-semibold text-petrol underline" href={`mailto:${site.contact.email}`}>
+              {site.contact.email}
+            </a>
+            .
+          </Note>
+        )}
+        {status === "draft" && (
+          <Note title="Press Send in your email app">
+            Your enquiry is not sent until you do. If no email opened, copy the message and send it to{" "}
+            <strong className="break-all">{site.contact.email}</strong>, or call{" "}
+            <a className="whitespace-nowrap font-semibold text-petrol underline" href={`tel:${site.contact.phones[0].replace(/\s+/g, "")}`}>
+              {site.contact.phones[0]}
+            </a>
+            .
+            <button
+              type="button"
+              onClick={() =>
+                navigator.clipboard
+                  .writeText(draft)
+                  .then(() => setCopied(true))
+                  .catch(() => setCopied(false))
+              }
+              className="mt-3 flex min-h-11 items-center gap-2 rounded-full border border-petrol px-5 text-sm font-bold text-petrol hover:bg-petrol hover:text-white"
+            >
+              {copied ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} weight="bold" aria-hidden="true" />}
+              {copied ? "Message copied" : "Copy message"}
+            </button>
+          </Note>
+        )}
       </div>
     </form>
   );
 }
 
+function Note({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="border-l-4 border-gold bg-slate-100 p-5 text-charcoal/85">
+      <p className="mb-1 font-display text-xl font-bold text-charcoal">{title}</p>
+      {children}
+    </div>
+  );
+}
+
+const Star = () => (
+  <span aria-hidden="true" className="text-petrol">
+    *
+  </span>
+);
+
 function Field({
   label,
-  name,
-  type = "text",
-  required = false,
-}: {
-  label: string;
-  name: string;
-  type?: string;
-  required?: boolean;
-}) {
+  ...input
+}: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label className="flex flex-col gap-1.5 text-sm font-semibold text-charcoal">
-      {label}
-      {required && <span className="sr-only">(required)</span>}
-      <input
-        type={type}
-        name={name}
-        required={required}
-        className="rounded-lg border border-black/15 bg-white px-3 py-2.5 font-normal text-charcoal outline-none focus:border-petrol focus:ring-2 focus:ring-petrol/20"
-      />
+      <span>
+        {label} {input.required && <Star />}
+      </span>
+      <input {...input} className={`${control} h-12`} />
     </label>
   );
 }

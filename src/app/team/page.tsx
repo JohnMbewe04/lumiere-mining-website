@@ -18,11 +18,11 @@ export default function TeamPage() {
         eyebrow="Lumiere Mining"
         title="Key Personnel"
         intro="Our experienced professional team brings decades of combined expertise across chemistry, mechanical engineering, analytical processes, sales and operations."
-        image="/images/electrical-line.jpg"
+        image="/images/divisions/machining-fabrication.jpg"
       />
 
       <section className="py-20">
-        <div className="container-lm grid gap-6 md:grid-cols-2">
+        <div className="container-lm grid items-start gap-6 lg:grid-cols-2">
           {team.map((member, i) => (
             <Reveal key={member.name} delay={(i % 2) * 100}>
               <TeamCard member={member} />

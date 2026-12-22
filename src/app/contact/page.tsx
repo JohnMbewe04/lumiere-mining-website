@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
+import { OfficeMap } from "@/components/three/OfficeMap";
 import { ContactForm } from "@/components/ContactForm";
 import { site } from "@/lib/content";
 
@@ -12,9 +13,6 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const { contact, banking } = site;
-  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
-    contact.mapQuery
-  )}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
 
   return (
     <>
@@ -78,8 +76,8 @@ export default function ContactPage() {
           </div>
 
           {/* Form column */}
-          <div className="rounded-xl border border-black/5 bg-white p-6 shadow-card sm:p-8">
-            <SectionHeading eyebrow="Enquiry" title="Send a Message" />
+          <div id="enquiry" className="scroll-mt-24 self-start rounded-xl border border-black/5 bg-white p-6 shadow-card sm:p-8">
+            <SectionHeading eyebrow="Enquiry" title="Request a Quote" />
             <p className="mt-3 text-sm text-charcoal/70">
               {site.vendingNote}
             </p>
@@ -90,16 +88,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Map */}
-      <section aria-label="Map" className="h-[420px] w-full">
-        <iframe
-          title={`Map of ${site.name}`}
-          src={mapSrc}
-          className="h-full w-full border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-      </section>
+      <OfficeMap />
     </>
   );
 }

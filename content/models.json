@@ -1,0 +1,121 @@
+{
+  "note": "Text for the dressing room (home page) and the 3D equipment section (Products page). The ids are tied to the 3D models, so change the words but not the ids. Items appear in the order they are listed here.",
+  "miner": {
+    "title": "Kitted out, head to toe",
+    "intro": "Dress the miner in the gear you need, add a tool or equipment, then send us the list as an enquiry.",
+    "summary": "All types of high-quality protective equipment for mining and related work, at competitive prices.",
+    "items": [
+      { "id": "hard-hats", "name": "Hard hats", "body": "Head protection for the pit, the plant and the workshop." },
+      { "id": "mining-lights", "name": "Mining lights", "body": "Cap lamps and torches for working underground and at night." },
+      { "id": "goggles", "name": "Goggles", "body": "Eye protection against dust, chips and splashes." },
+      { "id": "ear-plugs", "name": "Ear plugs", "body": "Hearing protection for work around loud machinery." },
+      { "id": "vests", "name": "UV vests", "body": "Bright vests with reflective bands, so crews are easy to see." },
+      { "id": "printing", "name": "Embroidery & digital printing", "body": "Your name or logo on any safety clothing. Type yours to see it on the vest." },
+      { "id": "overalls", "name": "Overalls", "body": "Work overalls. We manufacture and distribute PPE clothing and garments." },
+      { "id": "gloves", "name": "Gloves", "body": "Hand protection for handling, lifting and maintenance." },
+      { "id": "boots", "name": "Boots", "body": "Safety footwear for rough ground and heavy loads." },
+      { "id": "gum-boots", "name": "Gum boots", "body": "Waterproof boots for wet ends, wash bays and flooded ground." }
+    ],
+    "toolsTitle": "Add a tool or equipment",
+    "tools": [
+      { "id": "torches", "name": "Torches", "body": "Hand-held light for inspections and work after dark." },
+      { "id": "hammers", "name": "Hammers", "body": "For breaking, driving and general workshop jobs." },
+      { "id": "grinders", "name": "Grinders", "body": "For cutting, grinding and cleaning up metal." },
+      { "id": "impact-wrenches", "name": "Impact wrenches", "body": "For loosening and tightening large nuts and bolts." },
+      { "id": "drills", "name": "Drilling machines", "body": "For drilling holes in metal, wood and masonry." },
+      { "id": "welding-torches", "name": "Welding torches", "body": "For fabrication and repair welding." },
+      { "id": "pipes", "name": "HDPE pipes", "body": "Tough plastic pipe for water, slurry and drainage lines." },
+      { "id": "laptops", "name": "Laptops", "body": "For the site office, the workshop and work in the field." },
+      { "id": "wheelbarrows", "name": "Wheelbarrows", "body": "For moving sand, rock, concrete and tools around site." },
+      { "id": "jack-hammers", "name": "Jack hammers", "body": "For breaking rock, concrete and hard ground." },
+      { "id": "pumps", "name": "Centrifugal pumps", "body": "For moving water and keeping pits and workings dry." },
+      { "id": "compressors", "name": "Air compressors", "body": "For running air tools on site and in the workshop." },
+      { "id": "tyres", "name": "Tyres", "body": "All sizes, from light vehicles to heavy machines." },
+      { "id": "printers", "name": "Printers", "body": "For the site office, to buy or to hire." }
+    ]
+  },
+  "equipment": {
+    "title": "Look inside our equipment",
+    "intro": "Pick a machine to see it working, then turn it round to find its main parts. Three of them open up.",
+    "note": "Simplified illustrations, not specific models.",
+    "machines": [
+      {
+        "id": "slurry-pumps",
+        "name": "Slurry pumps",
+        "body": "Ore and water enter at the eye of the pump. The impeller throws them outwards and up the discharge pipe.",
+        "open": {"button": "Open it up", "body": "Abrasive slurry wears the parts it touches. Servicing means taking the casing off to reach them."},
+        "labels": [
+          {"id": "pipe", "name": "Suction pipe"},
+          {"id": "valve", "name": "Wedge valve"},
+          {"id": "front", "name": "Front casing"},
+          {"id": "impeller", "name": "Impeller"},
+          {"id": "back", "name": "Back casing"},
+          {"id": "seal", "name": "Shaft seal"},
+          {"id": "bearing", "name": "Bearing housing"}
+        ]
+      },
+      {
+        "id": "compressors",
+        "name": "Air compressors",
+        "body": "An electric motor drives the pump, which packs air into the tank. Air tools then run off the tank.",
+        "open": {"button": "Open it up", "body": "The belt carries the motor's power to the flywheel. It stays behind a guard because it moves fast."},
+        "labels": [
+          {"id": "tank", "name": "Air tank"},
+          {"id": "gauge", "name": "Pressure gauge"},
+          {"id": "head", "name": "Pump"},
+          {"id": "motor", "name": "Electric motor"},
+          {"id": "guard", "name": "Belt guard"},
+          {"id": "belt", "name": "Drive belt"},
+          {"id": "flywheel", "name": "Flywheel"}
+        ]
+      },
+      {
+        "id": "pumps",
+        "name": "Centrifugal pumps",
+        "body": "Water enters at the front, picks up speed inside the casing and leaves through the top.",
+        "open": {"button": "Open it up", "body": "The coupling joins the motor to the pump. With the guard off, the two can be separated for repair."},
+        "labels": [
+          {"id": "motor", "name": "Electric motor"},
+          {"id": "guard", "name": "Coupling guard"},
+          {"id": "outlet", "name": "Outlet"},
+          {"id": "inlet", "name": "Inlet"},
+          {"id": "coupling", "name": "Coupling"},
+          {"id": "casing", "name": "Pump casing"},
+          {"id": "base", "name": "Base frame"}
+        ]
+      },
+      {
+        "id": "jack-hammers",
+        "name": "Jack hammers",
+        "body": "The body drives the point up and down to break rock, concrete and hard ground.",
+        "labels": [
+          {"id": "handles", "name": "Handles"},
+          {"id": "body", "name": "Body"},
+          {"id": "holder", "name": "Tool holder"},
+          {"id": "point", "name": "Chisel point"}
+        ]
+      },
+      {
+        "id": "tyres",
+        "name": "Tyres",
+        "body": "Deep tread blocks grip loose ground. We supply all sizes, from light vehicles to heavy machines.",
+        "labels": [
+          {"id": "tread", "name": "Tread"},
+          {"id": "sidewall", "name": "Sidewall"},
+          {"id": "rim", "name": "Rim edge"}
+        ]
+      },
+      {
+        "id": "printers",
+        "name": "Printers",
+        "body": "Prints, scans and copies for the site office. We sell and hire them, and we service them too.",
+        "labels": [
+          {"id": "lid", "name": "Scanner lid"},
+          {"id": "screen", "name": "Touch screen"},
+          {"id": "output", "name": "Paper output"},
+          {"id": "tray", "name": "Paper tray"}
+        ]
+      }
+    ]
+  }
+}

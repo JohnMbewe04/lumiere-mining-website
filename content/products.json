@@ -1,11 +1,13 @@
 {
-  "note": "Each entry is one division shown on the Products & Services page. `id` powers the filter buttons and anchor links - keep it unique and URL-safe (lowercase, hyphens). `icon` maps to a shape in src/components/CategoryIcon.tsx. `items` is a simple list you can add to or trim freely.",
+  "note": "`categories` are the photo tiles on the Products & Services page. `id` powers the link to each tile's panel - keep it unique and URL-safe (lowercase, hyphens). `icon` maps to a shape in src/components/CategoryIcon.tsx. `image` is the main photo and `detailImage` an optional second photo inside the panel. `catalogue.groups` are the icon groups in the searchable catalogue. The search box covers every item in both lists. `searchAliases` lets visitors find an item by another word, e.g. \"tire\" also finds \"tyre\".",
   "categories": [
     {
       "id": "construction",
       "name": "Construction & Renovation",
       "icon": "construction",
-      "image": "/images/div-construction.jpg",
+      "image": "/images/divisions/construction.jpg",
+      "video": "/videos/divisions/construction.mp4",
+      "detailImage": "/images/construction-road.jpg",
       "tagline": "Civil support & niche refurbishment",
       "description": "From internal and external silo refurbishment to full civil works, Lumiere delivers dependable construction and renovation services to the mining industry.",
       "items": [
@@ -28,7 +30,9 @@
       "id": "electrical",
       "name": "Electrical Services",
       "icon": "electrical",
-      "image": "/images/div-electrical.jpg",
+      "image": "/images/divisions/electrical.jpg",
+      "video": "/videos/divisions/electrical.mp4",
+      "detailImage": "/images/electrical-line.jpg",
       "tagline": "Quality and ready to work on any project",
       "description": "A full range of electrical supply, installation and maintenance services delivered by a team ready to work on any project.",
       "items": [
@@ -46,7 +50,9 @@
       "id": "machining-fabrication",
       "name": "Machining & Fabrication",
       "icon": "fabrication",
-      "image": "/images/div-fabrication.jpg",
+      "image": "/images/divisions/machining-fabrication.jpg",
+      "video": "/videos/divisions/machining-fabrication.mp4",
+      "detailImage": "/images/fabrication-cut.jpg",
       "tagline": "Custom sheet metal & steel fabrication",
       "description": "We produce and supply a range of sheet metal components for all industries, plus general sheet metal and steel fabrication - cutting, folding and mig/tig welding across stainless steel, aluminium, copper, galvanised and mild steel. Our tradespeople custom fabricate to your exact requirements.",
       "items": [
@@ -62,7 +68,8 @@
       "id": "ppe",
       "name": "Protective Clothing (PPE)",
       "icon": "ppe",
-      "image": "/images/ppe-worker.jpg",
+      "image": "/images/divisions/ppe.jpg",
+      "video": "/videos/divisions/ppe.mp4",
       "tagline": "High-quality personal protective equipment",
       "description": "We supply all types of high-quality personal protective equipment (PPE) suitable for mining and other related working environments. As manufacturers and distributors of PPE clothing and garments, we are committed to customer satisfaction through competitive prices and reliable quality. We also do embroidery and digital printing on all safety clothing.",
       "items": [
@@ -82,7 +89,9 @@
       "id": "abrasive-pumping",
       "name": "Abrasive Pumping",
       "icon": "pumping",
-      "image": "/images/div-pumping.jpg",
+      "image": "/images/divisions/abrasive-pumping.jpg",
+      "video": "/videos/divisions/abrasive-pumping.mp4",
+      "detailImage": "/images/pumping-valves.jpg",
       "tagline": "First choice for high-efficiency pumping",
       "description": "We supply a wide range of industrial pumping solutions to municipalities and local mining companies. Lumiere is driven to constantly develop and evolve our sector of the industry and contribute to our local area.",
       "items": [
@@ -103,11 +112,13 @@
       "id": "lifting-gear",
       "name": "Lifting Gear & Mechanical Tools",
       "icon": "lifting",
-      "image": "/images/div-lifting.jpg",
+      "image": "/images/divisions/lifting-gear.jpg",
+      "video": "/videos/divisions/lifting-gear.mp4",
+      "detailImage": "/images/lifting-tire.jpg",
       "tagline": "Safe lifting & durable mechanical parts",
       "description": "Suppliers of all types of industrial lifting gear - high-quality wire rope (Bridon & WireCo), hoists, cranes, winches and lifting accessories for safe lifting. We also supply durable mechanical parts for earth-moving machines and other mechanical equipment.",
       "items": [
-        "Tires - all sizes",
+        "Tyres - all sizes",
         "Lubricants",
         "Fuel & air filters",
         "Bearings",
@@ -123,7 +134,8 @@
       "id": "office-equipment",
       "name": "Office Equipment",
       "icon": "office",
-      "image": "/images/div-office.jpg",
+      "image": "/images/divisions/office-equipment.jpg",
+      "video": "/videos/divisions/office-equipment.mp4",
       "tagline": "Supply & installation - best office furnishers",
       "description": "We supply, repair and service all office equipment and help our clients understand how to properly use their printers, faxes and other business equipment - taking all the hassle out.",
       "items": [
@@ -149,9 +161,11 @@
       "id": "industrial-hardware",
       "name": "Industrial Hardware Tools",
       "icon": "hardware",
-      "image": "/images/tools.jpg",
+      "image": "/images/divisions/industrial-hardware.jpg",
+      "video": "/videos/divisions/industrial-hardware.mp4",
+      "detailImage": "/images/hardware-barrow.jpg",
       "tagline": "Filling a perceived need in Zambia's mining sector",
-      "description": "Lumiere Mining nurtures an extensive range of agencies, partnerships and products to fill a perceived need in Zambia's mining sectors. We repair, service and maintain all types of equipment listed here.",
+      "description": "Lumiere Mining intends to nurture an extensive range of agencies, partnerships and products to fill a perceived need in Zambia's mining sectors. We repair, service and maintain all types of equipment listed here.",
       "items": [
         "Impact wrenches, grinders, drill bits, hammers, jack hammers, air legs, etc.",
         "Hoses, fittings, line lubricators and accessories",
@@ -168,74 +182,127 @@
       ]
     }
   ],
-  "supplies": {
-    "trading": {
-      "title": "Supplies / Trading",
-      "intro": "We procure and sell the following items:",
-      "items": [
-        "Cold and hot rolled stainless steel plates",
-        "Mild steel, stainless steel pipes, flanges, fittings",
-        "Clayton, locomotive spares, kits",
-        "Instruments, sensors, switches",
-        "Welding electrodes, welding accessories",
-        "Electrical spares, equipment, relays, plugs, ferrules",
-        "Cable glands, panels, breakers, etc.",
-        "Various castings and forgings",
-        "Filter cloths, filter bags",
-        "Contactors, contact kits, contact blocks",
-        "Push buttons, limit switches",
-        "Cable lugs, fuses, splicing kits, termination kits",
-        "Mercury vapour fittings and lamps, other light fittings and lamps",
-        "High-voltage insulation tapes (e.g. Filoseal, Mica, varnished)",
-        "Novobond, Hyperseal, Terylene, etc.",
-        "Circuit breakers, air circuit breakers",
-        "Sirens",
-        "Connectors (male and female), etc."
-      ]
+  "catalogue": {
+    "suggestions": [
+      "Circuit breakers",
+      "Pumps",
+      "Hard hats",
+      "Welding rods",
+      "Bearings"
+    ],
+    "searchAliases": {
+      "tire": "tyre",
+      "helmet": "hard hat",
+      "computer": "desktop",
+      "lamp": "light"
     },
-    "services": {
-      "title": "Fabrication Services",
-      "intro": "Specialist fabrication and site services:",
-      "items": [
-        "Metal fabrication",
-        "Structural steel works (erections)",
-        "Piping specialist and supply in stainless & mild steel",
-        "Mechanical work and minor civil work",
-        "Fabricate fibreglass tanks of various sizes and shapes",
-        "Fabricate fume ductings of 610mm inside diameter",
-        "Canopies",
-        "Translucent roofing sheets",
-        "Fibreglass cells",
-        "Cyclones",
-        "Acid-proofed floors with vinylester and epoxy resins",
-        "Fabricate acid surrounds for various sizes of acid line pipes",
-        "Connector sockets (welding sockets)",
-        "Acetylene / oxygen gauges (regulators)",
-        "Cutting nozzles, welding rods, welding torches",
-        "Flint lighters, Flyolux soda paint",
-        "Butt welding machines",
-        "Brium sulphate and other reagents"
-      ]
-    },
-    "instrumentation": {
-      "title": "Instrumentation & Electronics",
-      "intro": "Instrumentation, electronics and contract services:",
-      "items": [
-        "Computers and accessories",
-        "Duplex thermocouple, single thermocouple",
-        "RTD temperature sensor",
-        "Double solenoid valve, single solenoid valve",
-        "pH probes",
-        "Ultrasonic level sensor",
-        "Scales, potentiometer",
-        "Load cell amplifier / transmitter, load cells",
-        "Battery discharge tester",
-        "Limit switches",
-        "Air and liquid flow meter",
-        "Pumps",
-        "Repairing of electronic and instrumentation equipment",
-        "Mechanicals, reagents, sulphate & copper sulphate"
-      ]
-    }
+    "groups": [
+      {
+        "id": "electrical",
+        "name": "Electrical",
+        "icon": "plugs",
+        "items": [
+          "Electrical spares, equipment, relays, plugs, ferrules",
+          "Cable glands, panels, breakers, etc.",
+          "Circuit breakers, air circuit breakers",
+          "Contactors, contact kits, contact blocks",
+          "Push buttons, limit switches",
+          "Cable lugs, fuses, splicing kits, termination kits",
+          "Connectors (male and female), etc.",
+          "Mercury vapour fittings and lamps, other light fittings and lamps",
+          "High-voltage insulation tapes (e.g. Filoseal, Mica, varnished)",
+          "Novobond, Hyperseal, Terylene, etc.",
+          "Sirens"
+        ]
+      },
+      {
+        "id": "instruments",
+        "name": "Instruments & Electronics",
+        "icon": "gauge",
+        "items": [
+          "Instruments, sensors, switches",
+          "Duplex thermocouple, single thermocouple",
+          "RTD temperature sensor",
+          "Double solenoid valve, single solenoid valve",
+          "pH probes",
+          "Ultrasonic level sensor",
+          "Air and liquid flow meter",
+          "Load cell amplifier / transmitter, load cells",
+          "Scales, potentiometer",
+          "Limit switches",
+          "Battery discharge tester",
+          "Computers and accessories",
+          "Repairing of electronic and instrumentation equipment"
+        ]
+      },
+      {
+        "id": "steel-pipes",
+        "name": "Steel & Pipes",
+        "icon": "pipe",
+        "items": [
+          "Cold and hot rolled stainless steel plates",
+          "Mild steel, stainless steel pipes, flanges, fittings",
+          "Piping specialist and supply in stainless & mild steel"
+        ]
+      },
+      {
+        "id": "welding",
+        "name": "Welding & Gas",
+        "icon": "flame",
+        "items": [
+          "Welding electrodes, welding accessories",
+          "Cutting nozzles, welding rods, welding torches",
+          "Acetylene / oxygen gauges (regulators)",
+          "Connector sockets (welding sockets)",
+          "Butt welding machines",
+          "Flint lighters, Flyolux soda paint"
+        ]
+      },
+      {
+        "id": "site-work",
+        "name": "Fabrication & Site Work",
+        "icon": "hammer",
+        "items": [
+          "Metal fabrication",
+          "Structural steel works (erections)",
+          "Mechanical work and minor civil work",
+          "Canopies",
+          "Translucent roofing sheets",
+          "Cyclones"
+        ]
+      },
+      {
+        "id": "fibreglass",
+        "name": "Fibreglass & Acid-Proofing",
+        "icon": "shield",
+        "items": [
+          "Fabricate fibreglass tanks of various sizes and shapes",
+          "Fibreglass cells",
+          "Fabricate fume ductings of 610mm inside diameter",
+          "Acid-proofed floors with vinylester and epoxy resins",
+          "Fabricate acid surrounds for various sizes of acid line pipes"
+        ]
+      },
+      {
+        "id": "plant-spares",
+        "name": "Plant Spares",
+        "icon": "gear",
+        "items": [
+          "Clayton, locomotive spares, kits",
+          "Pumps",
+          "Filter cloths, filter bags",
+          "Various castings and forgings"
+        ]
+      },
+      {
+        "id": "chemicals",
+        "name": "Chemicals & Reagents",
+        "icon": "flask",
+        "items": [
+          "Barium sulphate and other reagents",
+          "Chemicals and reagents, sulphate, copper sulphate"
+        ]
+      }
+    ]
   }
 }

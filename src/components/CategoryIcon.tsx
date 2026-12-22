@@ -10,6 +10,14 @@ import {
   Desktop,
   Toolbox,
   Package,
+  Plugs,
+  Gauge,
+  Pipe,
+  Flame,
+  Hammer,
+  ShieldCheck,
+  GearSix,
+  Flask,
   type IconProps,
 } from "@phosphor-icons/react";
 import type { ComponentType } from "react";
@@ -25,6 +33,15 @@ const map: Record<string, ComponentType<IconProps>> = {
   lifting: Crane,
   office: Desktop,
   hardware: Toolbox,
+  // Catalogue groups
+  plugs: Plugs,
+  gauge: Gauge,
+  pipe: Pipe,
+  flame: Flame,
+  hammer: Hammer,
+  shield: ShieldCheck,
+  gear: GearSix,
+  flask: Flask,
 };
 
 export function CategoryIcon({

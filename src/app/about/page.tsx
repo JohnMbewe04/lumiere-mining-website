@@ -5,12 +5,16 @@ import { FeatureBand } from "@/components/FeatureBand";
 import { ParallaxBand } from "@/components/ParallaxBand";
 import { Reveal } from "@/components/Reveal";
 import { CTA } from "@/components/CTA";
+import { CaretDown, HardHat, Medal, Tag, TrendUp } from "@phosphor-icons/react/dist/ssr";
 import { about } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Us",
   description: about.intro,
 };
+
+// One icon per objective, in the order of content/about.json.
+const OBJECTIVE_ICONS = [Tag, TrendUp, HardHat, Medal];
 
 export default function AboutPage() {
   return (
@@ -19,7 +23,7 @@ export default function AboutPage() {
         eyebrow="Lumiere Mining"
         title="About Us"
         intro={about.intro}
-        image="/images/about-mine.jpg"
+        image="/images/pit-loading.jpg"
       />
 
       {/* Female-owned highlight banner */}
@@ -38,8 +42,8 @@ export default function AboutPage() {
       {/* Mission - image left */}
       <FeatureBand
         title="Mission"
-        image="/images/teamwork.jpg"
-        imageAlt="Hands representing teamwork and collaboration"
+        image="/images/worker-portrait.jpg"
+        imageAlt="Site worker in a white hard hat, ear defenders and an orange vest"
         imageSide="left"
       >
         <p>{about.mission}</p>
@@ -48,8 +52,8 @@ export default function AboutPage() {
       {/* Vision - image right */}
       <FeatureBand
         title="Vision"
-        image="/images/cement-truck.jpg"
-        imageAlt="Concrete mixer truck pouring on site"
+        image="/images/quarry-loader.jpg"
+        imageAlt="Wheel loader and tipper truck working on red earth"
         imageSide="right"
       >
         <p>{about.vision}</p>
@@ -62,34 +66,48 @@ export default function AboutPage() {
             <SectionHeading title="Company Objectives" />
           </Reveal>
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            {about.objectives.map((obj, i) => (
+            {about.objectives.map((obj, i) => {
+              const Icon = OBJECTIVE_ICONS[i % OBJECTIVE_ICONS.length];
+              return (
               <Reveal key={i} delay={(i % 2) * 90}>
                 <div className="flex h-full gap-4 rounded-2xl border border-black/5 bg-white p-6 shadow-card">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-petrol font-display font-bold text-white">
-                    {i + 1}
-                  </span>
-                  <p className="leading-relaxed text-charcoal/75">{obj}</p>
+                  <Icon size={36} weight="duotone" aria-hidden="true" className="shrink-0 text-petrol" />
+                  <p className="text-lg leading-snug text-charcoal">{obj}</p>
                 </div>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Why choose us - full */}
+      {/* Why choose us - the promise up front, the detail on request */}
       <section className="py-20">
-        <div className="container-lm">
-          <Reveal>
+        <div className="container-lm grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/divisions/construction.jpg"
+            alt="Crew guiding wet concrete from a mixer chute"
+            loading="lazy"
+            className="h-[300px] w-full rounded-2xl object-cover sm:h-[440px]"
+          />
+          <div>
             <SectionHeading title="Why Choose Us" />
-          </Reveal>
-          <div className="mt-8 grid gap-8 lg:grid-cols-3">
-            {[about.whyChooseUs.lead, about.whyChooseUs.body, about.whyChooseUs.closing].map(
-              (para, i) => (
-                <Reveal key={i} delay={i * 100}>
-                  <p className="leading-relaxed text-charcoal/75">{para}</p>
-                </Reveal>
-              )
-            )}
+            <p className="mt-6 text-lg leading-relaxed text-charcoal/85">{about.whyChooseUs.lead}</p>
+            <div className="mt-6 border-b border-charcoal/15">
+              {[
+                ["How we work with customers", about.whyChooseUs.body],
+                ["What we do on site", about.whyChooseUs.closing],
+              ].map(([title, text]) => (
+                <details key={title} className="group border-t border-charcoal/15">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-bold text-charcoal hover:text-petrol [&::-webkit-details-marker]:hidden">
+                    {title}
+                    <CaretDown size={18} weight="bold" aria-hidden="true" className="transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="pb-5 leading-relaxed text-charcoal/85">{text}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>

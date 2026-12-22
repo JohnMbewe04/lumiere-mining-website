@@ -6,18 +6,21 @@ import siteJson from "@content/site.json";
 import aboutJson from "@content/about.json";
 import teamJson from "@content/team.json";
 import productsJson from "@content/products.json";
+import modelsJson from "@content/models.json";
 
 import type {
   SiteContent,
   AboutContent,
   TeamMember,
   ProductsContent,
+  ModelsContent,
 } from "./types";
 
 export const site = siteJson as SiteContent;
 export const about = aboutJson as AboutContent;
 export const team = teamJson as TeamMember[];
 export const products = productsJson as ProductsContent;
+export const models = modelsJson as ModelsContent;
 
 // Convenience helper used by the page metadata and footer.
 export const formatAddress = (): string => {

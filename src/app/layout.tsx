@@ -4,6 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { EnquiryBar } from "@/components/EnquiryBar";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { site, formatAddress } from "@/lib/content";
 
@@ -25,7 +26,7 @@ const oswald = Oswald({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lumieremining.example"),
+  metadataBase: new URL("https://lumiere-mining-website.vercel.app"),
   title: {
     default: `${site.name} - ${site.tagline}`,
     template: `%s | ${site.name}`,
@@ -63,6 +64,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <EnquiryBar />
         <Analytics />
       </body>
     </html>
