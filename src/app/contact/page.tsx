@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
-import { OfficeMap } from "@/components/three/OfficeMap";
+import { OfficeMap } from "@/components/map/OfficeMap";
 import { ContactForm } from "@/components/ContactForm";
 import { site } from "@/lib/content";
 

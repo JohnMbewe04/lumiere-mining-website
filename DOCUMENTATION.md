@@ -108,7 +108,7 @@ section is close, stops drawing when off screen, and has a text or map fallback.
 |---|---|---|
 | Dressing room: a man or woman who puts on the PPE you pick | Home, `/#miner` | `DressingRoom`, `crew.ts`, `pose.ts`, `tools.ts`, `public/models/equipment/`, `public/models/crew/`, `public/images/gear/` |
 | Six machines shown working, three of which open up | Products, `/products#equipment` | `EquipmentRoom`, `machines.ts`, `working.ts`, `pump.ts` (slurry pump), `public/models/equipment/`, `public/images/gear/` |
-| Copperbelt map that flies to Kitwe | Contact | `OfficeMap`, `terrain.ts`, `public/map/` |
+| Live 3D map of the Copperbelt, with the province border, that flies in to Kitwe | Contact | `src/components/map/`, `public/map/` |
 
 `viewer.ts` is the shared camera, lighting and drag control. The dressing room
 has one small file per person and per item, fetched only when needed. They are
@@ -127,7 +127,13 @@ air, breaking rock, rolling, printing). Visitors can pause it, and it starts pau
 anyone whose device asks for reduced motion. A link to `/products#equipment-tyres` (or any
 other machine's id) opens the section on that machine. They are simplified
 illustrations, not specific models. The credit line under the map (Copernicus Sentinel,
-AWS Terrain Tiles) must stay.
+AWS Terrain Tiles, OpenStreetMap, OpenFreeMap, OpenMapTiles, Zambia Data Hub and
+geoBoundaries) must stay.
+
+The satellite pictures and the border are our own files in `public/map/`. Roads, names and
+buildings come live from OpenFreeMap, and heights from AWS; both are free and need no key.
+If either is down, the satellite map, border and office marker still show. The office
+position is `OFFICE` in `src/components/map/copperbelt.ts`.
 
 **Stock media.** The film, clips and matching stills are from Pexels (free for
 commercial use, no credit required). They are illustrations: do not caption them

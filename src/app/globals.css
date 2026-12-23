@@ -271,3 +271,46 @@ body {
   background: var(--lm-gold);
   color: var(--lm-charcoal);
 }
+
+/* Office marker and buttons on the live map */
+.map-pin {
+  padding-bottom: 46px;
+  pointer-events: none;
+}
+.map-pin > span {
+  position: relative;
+  display: block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--lm-gold);
+  color: var(--lm-charcoal);
+  font: 700 0.9375rem/1.3 var(--font-sans), sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.4);
+}
+.map-pin > span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 3px;
+  height: 40px;
+  margin-left: -1.5px;
+  background: var(--lm-gold);
+}
+.map-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 3px solid var(--lm-charcoal);
+  border-radius: 50%;
+  background: var(--lm-gold);
+}
+.maplibregl-map .maplibregl-ctrl-group button {
+  width: 44px;
+  height: 44px;
+}
